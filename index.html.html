@@ -1,0 +1,1261 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thiết Kế Landing Page Cơ Bản | Bắt Đầu Bán Hàng Ngay</title>
+    <meta
+      name="description"
+      content="Thiết kế landing page cơ bản từ 1.900.000đ, hoàn thành trong 2–4 ngày. Phù hợp cá nhân, shop nhỏ, chiến dịch quảng cáo."
+    />
+
+    <!-- ==================== FONTS ==================== -->
+    <!-- Sử dụng Google Fonts: Bricolage Grotesque (display) + DM Sans (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ==================== STYLES ==================== -->
+    <style>
+      /* ===== CSS VARIABLES – chỉnh màu tại đây ===== */
+      :root {
+        --navy: #0f1c2e; /* Màu nền chính – xanh đậm */
+        --navy-mid: #162236; /* Nền card / section tối */
+        --teal: #00c9a7; /* Màu nhấn chính – xanh lá ngọc */
+        --teal-dark: #009e84; /* Hover của teal */
+        --gold: #f5c842; /* Màu nhấn phụ – vàng cam */
+        --white: #f8f9fc;
+        --gray-text: #94a3b8;
+        --border: rgba(255, 255, 255, 0.08);
+        --radius: 14px;
+        --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+        --font-display: "Bricolage Grotesque", sans-serif;
+        --font-body: "DM Sans", sans-serif;
+      }
+
+      /* ===== RESET & BASE ===== */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--font-body);
+        background: var(--navy);
+        color: var(--white);
+        line-height: 1.7;
+        font-size: 16px;
+        -webkit-font-smoothing: antialiased;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      ul {
+        list-style: none;
+      }
+
+      /* ===== REUSABLE ===== */
+      .container {
+        width: 92%;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      .section {
+        padding: 80px 0;
+      }
+      .section-label {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--teal);
+        background: rgba(0, 201, 167, 0.1);
+        border: 1px solid rgba(0, 201, 167, 0.25);
+        padding: 5px 14px;
+        border-radius: 100px;
+        margin-bottom: 18px;
+      }
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(28px, 4vw, 42px);
+        font-weight: 800;
+        line-height: 1.2;
+        color: var(--white);
+        margin-bottom: 16px;
+      }
+      .section-sub {
+        font-size: 16px;
+        color: var(--gray-text);
+        max-width: 560px;
+        line-height: 1.75;
+      }
+      .center {
+        text-align: center;
+      }
+      .center .section-sub {
+        margin: 0 auto;
+      }
+
+      /* ===== BUTTON ===== */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 15px 30px;
+        border-radius: 10px;
+        font-family: var(--font-body);
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        border: none;
+        transition:
+          transform 0.18s,
+          box-shadow 0.18s,
+          background 0.18s;
+      }
+      .btn-primary {
+        background: var(--teal);
+        color: var(--navy);
+        box-shadow: 0 4px 20px rgba(0, 201, 167, 0.35);
+      }
+      .btn-primary:hover {
+        background: var(--teal-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 28px rgba(0, 201, 167, 0.45);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--teal);
+        border: 1.5px solid var(--teal);
+      }
+      .btn-outline:hover {
+        background: rgba(0, 201, 167, 0.08);
+        transform: translateY(-2px);
+      }
+
+      /* ============================================================
+       NAV
+    ============================================================ */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 999;
+        background: rgba(15, 28, 46, 0.92);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .nav-logo {
+        font-family: var(--font-display);
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--white);
+      }
+      .nav-logo span {
+        color: var(--teal);
+      }
+      /* Nút CTA trên nav – ẩn trên mobile nhỏ */
+      .nav-cta {
+        display: none;
+      }
+      @media (min-width: 640px) {
+        .nav-cta {
+          display: inline-flex;
+        }
+      }
+
+      /* ============================================================
+       HERO
+    ============================================================ */
+      #hero {
+        position: relative;
+        padding: 100px 0 90px;
+        overflow: hidden;
+      }
+      /* Vòng tròn trang trí nền – CSS only, nhẹ */
+      #hero::before {
+        content: "";
+        position: absolute;
+        top: -120px;
+        right: -160px;
+        width: 520px;
+        height: 520px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(0, 201, 167, 0.12) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      #hero::after {
+        content: "";
+        position: absolute;
+        bottom: -80px;
+        left: -100px;
+        width: 360px;
+        height: 360px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(245, 200, 66, 0.06) 0%,
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(245, 200, 66, 0.1);
+        border: 1px solid rgba(245, 200, 66, 0.28);
+        color: var(--gold);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        padding: 6px 16px;
+        border-radius: 100px;
+        margin-bottom: 28px;
+        text-transform: uppercase;
+      }
+      .hero-badge::before {
+        content: "★";
+      }
+
+      .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(32px, 5.5vw, 60px);
+        font-weight: 800;
+        line-height: 1.12;
+        color: var(--white);
+        max-width: 780px;
+        margin-bottom: 24px;
+      }
+      .hero-title em {
+        font-style: normal;
+        color: var(--teal);
+      }
+
+      .hero-desc {
+        font-size: clamp(15px, 1.8vw, 17px);
+        color: var(--gray-text);
+        max-width: 560px;
+        margin-bottom: 40px;
+        line-height: 1.8;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+        margin-bottom: 56px;
+      }
+
+      /* Stats nhanh dưới CTA */
+      .hero-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 32px;
+        padding-top: 40px;
+        border-top: 1px solid var(--border);
+      }
+      .stat-item {
+      }
+      .stat-number {
+        font-family: var(--font-display);
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--white);
+      }
+      .stat-number span {
+        color: var(--teal);
+      }
+      .stat-label {
+        font-size: 13px;
+        color: var(--gray-text);
+        margin-top: 2px;
+      }
+
+      /* ============================================================
+       BENEFITS – Section lợi ích
+    ============================================================ */
+      #benefits {
+        background: var(--navy-mid);
+      }
+
+      .benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+        margin-top: 52px;
+      }
+      .benefit-card {
+        background: var(--navy);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 28px 24px;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+      }
+      .benefit-card:hover {
+        border-color: rgba(0, 201, 167, 0.4);
+        transform: translateY(-4px);
+      }
+      .benefit-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: rgba(0, 201, 167, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        margin-bottom: 18px;
+      }
+      .benefit-title {
+        font-family: var(--font-display);
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--white);
+        margin-bottom: 8px;
+      }
+      .benefit-desc {
+        font-size: 14px;
+        color: var(--gray-text);
+        line-height: 1.7;
+      }
+
+      /* ============================================================
+       PROCESS – Quy trình làm việc
+    ============================================================ */
+      #process {
+      }
+
+      .process-steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 0;
+        margin-top: 52px;
+        position: relative;
+      }
+      /* Đường nối giữa các bước – desktop */
+      @media (min-width: 768px) {
+        .process-steps::after {
+          content: "";
+          position: absolute;
+          top: 36px;
+          left: 10%;
+          right: 10%;
+          height: 1px;
+          background: linear-gradient(
+            90deg,
+            transparent,
+            var(--teal),
+            transparent
+          );
+          z-index: 0;
+        }
+      }
+      .step {
+        text-align: center;
+        padding: 0 16px;
+        position: relative;
+        z-index: 1;
+      }
+      .step-num {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: var(--navy-mid);
+        border: 2px solid var(--teal);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--teal);
+      }
+      .step-title {
+        font-family: var(--font-display);
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--white);
+        margin-bottom: 8px;
+      }
+      .step-desc {
+        font-size: 13px;
+        color: var(--gray-text);
+        line-height: 1.65;
+      }
+
+      /* ============================================================
+       PRICING – Bảng giá
+    ============================================================ */
+      #pricing {
+        background: var(--navy-mid);
+      }
+
+      .pricing-wrap {
+        max-width: 560px;
+        margin: 52px auto 0;
+      }
+      .pricing-card {
+        background: var(--navy);
+        border: 1.5px solid var(--teal);
+        border-radius: 20px;
+        padding: 44px 40px;
+        position: relative;
+        box-shadow: 0 0 60px rgba(0, 201, 167, 0.12);
+      }
+      /* Nhãn "Gói phổ biến" */
+      .pricing-badge {
+        position: absolute;
+        top: -14px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--teal);
+        color: var(--navy);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        padding: 5px 20px;
+        border-radius: 100px;
+        white-space: nowrap;
+      }
+      .pricing-name {
+        font-family: var(--font-display);
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--teal);
+        margin-bottom: 14px;
+      }
+      .pricing-price {
+        font-family: var(--font-display);
+        font-size: 48px;
+        font-weight: 800;
+        color: var(--white);
+        line-height: 1;
+        margin-bottom: 4px;
+      }
+      .pricing-price sub {
+        font-size: 18px;
+        vertical-align: baseline;
+        color: var(--gray-text);
+        font-weight: 400;
+      }
+      .pricing-note {
+        font-size: 13px;
+        color: var(--gray-text);
+        margin-bottom: 32px;
+      }
+      .pricing-features {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 36px;
+      }
+      .pricing-feat {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        font-size: 14px;
+        color: var(--white);
+        line-height: 1.5;
+      }
+      .feat-check {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: rgba(0, 201, 167, 0.15);
+        color: var(--teal);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+      .pricing-divider {
+        height: 1px;
+        background: var(--border);
+        margin: 24px 0;
+      }
+      .pricing-time {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: var(--gray-text);
+        margin-bottom: 28px;
+      }
+      .pricing-time strong {
+        color: var(--white);
+      }
+      .pricing-card .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      /* ============================================================
+       FORM – Đăng ký tư vấn
+    ============================================================ */
+      #contact {
+      }
+
+      .contact-wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+      @media (max-width: 768px) {
+        .contact-wrap {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+      }
+
+      .contact-info {
+      }
+      .contact-info .section-sub {
+        margin-bottom: 32px;
+      }
+
+      .trust-items {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .trust-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 14px;
+        color: var(--gray-text);
+      }
+      .trust-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: rgba(0, 201, 167, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        flex-shrink: 0;
+      }
+
+      /* Form card */
+      .form-card {
+        background: var(--navy-mid);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 40px 36px;
+      }
+      .form-card h3 {
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--white);
+        margin-bottom: 28px;
+      }
+
+      /* Form fields */
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--gray-text);
+        margin-bottom: 8px;
+      }
+      .form-group label .required {
+        color: var(--teal);
+        margin-left: 3px;
+      }
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        padding: 13px 16px;
+        font-family: var(--font-body);
+        font-size: 15px;
+        color: var(--white);
+        outline: none;
+        transition:
+          border-color 0.18s,
+          background 0.18s;
+        -webkit-appearance: none;
+      }
+      .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+      .form-group input::placeholder,
+      .form-group textarea::placeholder {
+        color: rgba(148, 163, 184, 0.5);
+      }
+      .form-group input:focus,
+      .form-group textarea:focus,
+      .form-group select:focus {
+        border-color: var(--teal);
+        background: rgba(0, 201, 167, 0.05);
+      }
+      /* Lỗi validate */
+      .form-group .error-msg {
+        font-size: 12px;
+        color: #f87171;
+        margin-top: 5px;
+        display: none;
+      }
+      .form-group.has-error input,
+      .form-group.has-error textarea {
+        border-color: #f87171;
+      }
+      .form-group.has-error .error-msg {
+        display: block;
+      }
+
+      .form-submit {
+        width: 100%;
+        justify-content: center;
+        font-size: 16px;
+        padding: 16px;
+      }
+
+      /* Thông báo thành công */
+      #successMsg {
+        display: none;
+        text-align: center;
+        padding: 32px 0;
+      }
+      #successMsg .success-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+      }
+      #successMsg h3 {
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--teal);
+        margin-bottom: 10px;
+      }
+      #successMsg p {
+        font-size: 15px;
+        color: var(--gray-text);
+        line-height: 1.7;
+      }
+
+      /* ============================================================
+       FOOTER
+    ============================================================ */
+      footer {
+        background: rgba(0, 0, 0, 0.3);
+        border-top: 1px solid var(--border);
+        padding: 40px 0 32px;
+      }
+      .footer-inner {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .footer-brand .nav-logo {
+        margin-bottom: 6px;
+      }
+      .footer-brand p {
+        font-size: 13px;
+        color: var(--gray-text);
+      }
+      .footer-copy {
+        font-size: 13px;
+        color: rgba(148, 163, 184, 0.6);
+        text-align: right;
+      }
+      @media (max-width: 600px) {
+        .footer-copy {
+          text-align: left;
+        }
+      }
+
+      /* ============================================================
+       FADE-IN ANIMATION – nhẹ, dùng IntersectionObserver
+    ============================================================ */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.5s ease,
+          transform 0.5s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ============================================================
+       NAV
+  ============================================================ -->
+    <nav>
+      <div class="container nav-inner">
+        <a href="#" class="nav-logo">Page<span>Pro</span></a>
+        <a
+          href="#contact"
+          class="btn btn-primary nav-cta"
+          style="padding: 10px 22px; font-size: 14px"
+        >
+          Nhận tư vấn miễn phí
+        </a>
+      </div>
+    </nav>
+
+    <!-- ============================================================
+       HERO
+  ============================================================ -->
+    <section id="hero">
+      <div class="container">
+        <div class="hero-badge">Gói Cơ Bản – Ra mắt sản phẩm nhanh</div>
+
+        <h1 class="hero-title reveal">
+          Thiết kế Landing Page Cơ Bản –<br />
+          Có Trang Nhanh Để <em>Bắt Đầu Bán Hàng</em>
+        </h1>
+
+        <p class="hero-desc reveal">
+          Phù hợp cho cá nhân, shop nhỏ hoặc chiến dịch thử nghiệm cần một trang
+          giới thiệu chuyên nghiệp, có form liên hệ và nút kêu gọi hành động rõ
+          ràng.
+        </p>
+
+        <div class="hero-actions reveal">
+          <a href="#contact" class="btn btn-primary">
+            ✉ Nhận tư vấn miễn phí
+          </a>
+          <a href="#pricing" class="btn btn-outline"> Xem bảng giá ↓ </a>
+        </div>
+
+        <!-- Stats nhanh -->
+        <div class="hero-stats reveal">
+          <div class="stat-item">
+            <div class="stat-number">1.9<span>M+</span></div>
+            <div class="stat-label">Giá từ (VNĐ)</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">2–4<span> ngày</span></div>
+            <div class="stat-label">Thời gian bàn giao</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">100<span>%</span></div>
+            <div class="stat-label">Responsive mobile</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">∞</div>
+            <div class="stat-label">Hỗ trợ chỉnh sửa lần đầu</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       BENEFITS – Lợi ích dịch vụ
+  ============================================================ -->
+    <section id="benefits" class="section">
+      <div class="container">
+        <div class="center reveal">
+          <div class="section-label">Tại sao chọn chúng tôi</div>
+          <h2 class="section-title">
+            Mọi thứ bạn cần<br />để bắt đầu bán hàng online
+          </h2>
+          <p class="section-sub">
+            Không cần biết code. Không mất công thiết kế. Chỉ cần cung cấp thông
+            tin – chúng tôi lo phần còn lại.
+          </p>
+        </div>
+
+        <div class="benefits-grid">
+          <!-- Lợi ích 1 -->
+          <div class="benefit-card reveal">
+            <div class="benefit-icon">🚀</div>
+            <div class="benefit-title">Ra mắt cực nhanh</div>
+            <div class="benefit-desc">
+              Hoàn thành trong 2–4 ngày làm việc. Không chờ đợi dài, không trễ
+              deadline, có trang để chạy quảng cáo ngay.
+            </div>
+          </div>
+          <!-- Lợi ích 2 -->
+          <div class="benefit-card reveal">
+            <div class="benefit-icon">📱</div>
+            <div class="benefit-title">Chuẩn mobile-first</div>
+            <div class="benefit-desc">
+              Hơn 80% khách hàng xem quảng cáo trên điện thoại. Trang của bạn
+              hiển thị đẹp và nhanh trên mọi thiết bị.
+            </div>
+          </div>
+          <!-- Lợi ích 3 -->
+          <div class="benefit-card reveal">
+            <div class="benefit-icon">🎯</div>
+            <div class="benefit-title">Tối ưu thu lead</div>
+            <div class="benefit-desc">
+              Form liên hệ rõ ràng, CTA đúng chỗ, bố cục dẫn dắt khách hàng điền
+              thông tin tự nhiên.
+            </div>
+          </div>
+          <!-- Lợi ích 4 -->
+          <div class="benefit-card reveal">
+            <div class="benefit-icon">💰</div>
+            <div class="benefit-title">Chi phí hợp lý</div>
+            <div class="benefit-desc">
+              Gói cơ bản giá từ 1.900.000đ – tối ưu cho người mới bắt đầu, không
+              tốn ngân sách dư.
+            </div>
+          </div>
+          <!-- Lợi ích 5 -->
+          <div class="benefit-card reveal">
+            <div class="benefit-icon">🎨</div>
+            <div class="benefit-title">Thiết kế chuyên nghiệp</div>
+            <div class="benefit-desc">
+              Giao diện hiện đại, đồng bộ màu sắc thương hiệu, tạo ấn tượng tốt
+              từ lần nhìn đầu tiên.
+            </div>
+          </div>
+          <!-- Lợi ích 6 -->
+          <div class="benefit-card reveal">
+            <div class="benefit-icon">🔧</div>
+            <div class="benefit-title">Dễ bàn giao & chỉnh sửa</div>
+            <div class="benefit-desc">
+              Bàn giao file hoàn chỉnh, có hướng dẫn chỉnh sửa nội dung cơ bản,
+              không phụ thuộc dài hạn.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       PROCESS – Quy trình làm việc
+  ============================================================ -->
+    <section id="process" class="section">
+      <div class="container">
+        <div class="center reveal">
+          <div class="section-label">Quy trình</div>
+          <h2 class="section-title">
+            Chỉ 4 bước đơn giản<br />để có trang bán hàng
+          </h2>
+          <p class="section-sub">
+            Quy trình rõ ràng, bạn không cần biết gì về kỹ thuật vẫn có thể làm
+            chủ dự án của mình.
+          </p>
+        </div>
+
+        <div class="process-steps">
+          <!-- Bước 1 -->
+          <div class="step reveal">
+            <div class="step-num">01</div>
+            <div class="step-title">Tiếp nhận yêu cầu</div>
+            <div class="step-desc">
+              Bạn điền form tư vấn. Chúng tôi gọi điện xác nhận nhu cầu & mục
+              tiêu chiến dịch trong 24h.
+            </div>
+          </div>
+          <!-- Bước 2 -->
+          <div class="step reveal">
+            <div class="step-num">02</div>
+            <div class="step-title">Lên ý tưởng & bố cục</div>
+            <div class="step-desc">
+              Chúng tôi phác thảo wireframe, đề xuất màu sắc và nội dung phù hợp
+              sản phẩm/dịch vụ của bạn.
+            </div>
+          </div>
+          <!-- Bước 3 -->
+          <div class="step reveal">
+            <div class="step-num">03</div>
+            <div class="step-title">Thiết kế & lập trình</div>
+            <div class="step-desc">
+              Thiết kế và code landing page trong 2–4 ngày. Bạn xem preview và
+              góp ý chỉnh sửa.
+            </div>
+          </div>
+          <!-- Bước 4 -->
+          <div class="step reveal">
+            <div class="step-num">04</div>
+            <div class="step-title">Bàn giao & hỗ trợ</div>
+            <div class="step-desc">
+              Bàn giao file, hướng dẫn đăng trang. Hỗ trợ sửa nội dung miễn phí
+              trong 7 ngày đầu.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       PRICING – Bảng giá
+  ============================================================ -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="center reveal">
+          <div class="section-label">Bảng giá</div>
+          <h2 class="section-title">
+            Gói Cơ Bản – Rõ ràng,<br />không phát sinh thêm
+          </h2>
+          <p class="section-sub">
+            Một mức giá cố định, không ẩn phí. Phù hợp ngân sách cho người mới
+            bắt đầu.
+          </p>
+        </div>
+
+        <div class="pricing-wrap reveal">
+          <div class="pricing-card">
+            <div class="pricing-badge">✦ Phổ biến nhất</div>
+
+            <div class="pricing-name">Gói Cơ Bản</div>
+            <div class="pricing-price">1.900.000 <sub>đ</sub></div>
+            <div class="pricing-note">Giá cố định, thanh toán một lần</div>
+
+            <div class="pricing-features">
+              <div class="pricing-feat">
+                <div class="feat-check">✓</div>
+                Thiết kế landing page 1 trang hoàn chỉnh
+              </div>
+              <div class="pricing-feat">
+                <div class="feat-check">✓</div>
+                Responsive trên mobile, tablet, desktop
+              </div>
+              <div class="pricing-feat">
+                <div class="feat-check">✓</div>
+                Form thu lead (họ tên, SĐT, nhu cầu)
+              </div>
+              <div class="pricing-feat">
+                <div class="feat-check">✓</div>
+                Nút CTA và liên kết Zalo / Messenger
+              </div>
+              <div class="pricing-feat">
+                <div class="feat-check">✓</div>
+                Tối ưu tốc độ tải trang cơ bản
+              </div>
+              <div class="pricing-feat">
+                <div class="feat-check">✓</div>
+                Bàn giao file HTML / WordPress (chọn 1)
+              </div>
+              <div class="pricing-feat">
+                <div class="feat-check">✓</div>
+                Hỗ trợ sửa nội dung miễn phí 7 ngày
+              </div>
+            </div>
+
+            <div class="pricing-divider"></div>
+
+            <div class="pricing-time">
+              🕐 &nbsp;Thời gian thực hiện: <strong>2–4 ngày làm việc</strong>
+            </div>
+
+            <a href="#contact" class="btn btn-primary form-submit">
+              Đăng ký tư vấn ngay →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       CONTACT – Form đăng ký tư vấn
+  ============================================================ -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-wrap">
+          <!-- Thông tin bên trái -->
+          <div class="contact-info reveal">
+            <div class="section-label">Liên hệ tư vấn</div>
+            <h2 class="section-title">Nhận tư vấn<br />hoàn toàn miễn phí</h2>
+            <p class="section-sub" style="margin-bottom: 32px">
+              Điền form bên cạnh – chúng tôi sẽ liên hệ bạn trong vòng 2 giờ làm
+              việc để tư vấn cụ thể theo nhu cầu.
+            </p>
+
+            <div class="trust-items">
+              <div class="trust-item">
+                <div class="trust-icon">🕐</div>
+                Phản hồi trong 2 giờ làm việc
+              </div>
+              <div class="trust-item">
+                <div class="trust-icon">🔒</div>
+                Thông tin của bạn được bảo mật tuyệt đối
+              </div>
+              <div class="trust-item">
+                <div class="trust-icon">💬</div>
+                Tư vấn 1-1, không bán chéo sản phẩm
+              </div>
+              <div class="trust-item">
+                <div class="trust-icon">✅</div>
+                Không ràng buộc, hoàn toàn tự nguyện
+              </div>
+            </div>
+          </div>
+
+          <!-- Form bên phải -->
+          <div class="reveal">
+            <div class="form-card">
+              <h3>Để lại thông tin tư vấn</h3>
+
+              <!-- ID form để JS xử lý -->
+              <div id="leadForm">
+                <!-- Họ và tên -->
+                <div class="form-group" id="group-name">
+                  <label for="fullName"
+                    >Họ và tên <span class="required">*</span></label
+                  >
+                  <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="Nhập họ và tên của bạn"
+                    autocomplete="name"
+                  />
+                  <div class="error-msg">Vui lòng nhập họ và tên.</div>
+                </div>
+
+                <!-- Số điện thoại -->
+                <div class="form-group" id="group-phone">
+                  <label for="phone"
+                    >Số điện thoại <span class="required">*</span></label
+                  >
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="0901 234 567"
+                    autocomplete="tel"
+                  />
+                  <div class="error-msg">
+                    Vui lòng nhập số điện thoại hợp lệ (10 số).
+                  </div>
+                </div>
+
+                <!-- Nhu cầu tư vấn -->
+                <div class="form-group" id="group-need">
+                  <label for="need"
+                    >Nhu cầu tư vấn <span class="required">*</span></label
+                  >
+                  <textarea
+                    id="need"
+                    name="need"
+                    placeholder="VD: Tôi bán mỹ phẩm handmade, cần 1 trang giới thiệu sản phẩm và thu lead qua form..."
+                  ></textarea>
+                  <div class="error-msg">Vui lòng mô tả nhu cầu của bạn.</div>
+                </div>
+
+                <!-- Nút gửi -->
+                <button
+                  type="button"
+                  class="btn btn-primary form-submit"
+                  id="submitBtn"
+                  onclick="handleSubmit()"
+                >
+                  Gửi thông tin tư vấn ✉
+                </button>
+              </div>
+
+              <!-- Thông báo thành công – ẩn ban đầu -->
+              <div id="successMsg">
+                <div class="success-icon">🎉</div>
+                <h3>Cảm ơn bạn đã liên hệ!</h3>
+                <p>
+                  Chúng tôi đã nhận được thông tin và sẽ liên hệ lại sớm nhất
+                  trong 2 giờ làm việc. Hẹn gặp bạn!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+    <footer>
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <div class="nav-logo">Page<span>Pro</span></div>
+          <p>Thiết kế landing page chuyên nghiệp cho người Việt.</p>
+        </div>
+        <div class="footer-copy">
+          <p>© 2025 PagePro. All rights reserved.</p>
+          <p style="margin-top: 4px">
+            Hotline:
+            <a href="tel:0901234567" style="color: var(--teal)">0901 234 567</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+    <script>
+      /* ===== 1. Scroll reveal (IntersectionObserver) ===== */
+      (function () {
+        var els = document.querySelectorAll(".reveal");
+        if (!("IntersectionObserver" in window)) {
+          // Fallback: hiển thị ngay nếu trình duyệt không hỗ trợ
+          els.forEach(function (el) {
+            el.classList.add("visible");
+          });
+          return;
+        }
+        var obs = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 },
+        );
+        els.forEach(function (el) {
+          obs.observe(el);
+        });
+      })();
+
+      /* ===== 2. Form validation & submit ===== */
+
+      /* --- URL Google Apps Script – chỉnh tại đây nếu deploy lại --- */
+      var SHEET_URL =
+        "https://script.google.com/macros/s/AKfycbxU6GqjAwLgH_pHyDCOhI88SNnWSPizudUau3RrN_z8x5KCwRY4J9OI41UKZS-nS69h/exec";
+
+      function handleSubmit() {
+        var isValid = true;
+
+        /* --- Validate: Họ và tên --- */
+        var nameEl = document.getElementById("fullName");
+        var nameGrp = document.getElementById("group-name");
+        if (!nameEl.value.trim()) {
+          nameGrp.classList.add("has-error");
+          isValid = false;
+        } else {
+          nameGrp.classList.remove("has-error");
+        }
+
+        /* --- Validate: Số điện thoại (10 chữ số) --- */
+        var phoneEl = document.getElementById("phone");
+        var phoneGrp = document.getElementById("group-phone");
+        var phoneVal = phoneEl.value.replace(/\s/g, "");
+        var phoneReg = /^[0-9]{10}$/;
+        if (!phoneReg.test(phoneVal)) {
+          phoneGrp.classList.add("has-error");
+          isValid = false;
+        } else {
+          phoneGrp.classList.remove("has-error");
+        }
+
+        /* --- Validate: Nhu cầu tư vấn --- */
+        var needEl = document.getElementById("need");
+        var needGrp = document.getElementById("group-need");
+        if (!needEl.value.trim()) {
+          needGrp.classList.add("has-error");
+          isValid = false;
+        } else {
+          needGrp.classList.remove("has-error");
+        }
+
+        /* --- Nếu hợp lệ: gửi lên Google Sheets --- */
+        if (isValid) {
+          var btn = document.getElementById("submitBtn");
+          btn.disabled = true;
+          btn.textContent = "Đang gửi...";
+
+          /* Dùng no-cors vì Apps Script không trả CORS header,
+           nhưng data vẫn được ghi vào Sheet bình thường */
+          fetch(SHEET_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: nameEl.value.trim(),
+              phone: phoneVal,
+              need: needEl.value.trim(),
+            }),
+          })
+            .then(function () {
+              /* no-cors luôn trả opaque response, coi như thành công */
+              document.getElementById("leadForm").style.display = "none";
+              document.getElementById("successMsg").style.display = "block";
+              document
+                .getElementById("successMsg")
+                .scrollIntoView({ behavior: "smooth", block: "center" });
+            })
+            .catch(function () {
+              /* Hiếm khi xảy ra, nhưng vẫn báo lỗi để bạn biết */
+              alert(
+                "Có lỗi kết nối, vui lòng thử lại hoặc liên hệ trực tiếp qua Zalo/Messenger.",
+              );
+              btn.disabled = false;
+              btn.textContent = "Gửi thông tin tư vấn ✉";
+            });
+        }
+      }
+
+      /* ===== 3. Xoá lỗi khi người dùng bắt đầu gõ ===== */
+      ["fullName", "phone", "need"].forEach(function (id) {
+        var el = document.getElementById(id);
+        var grpId = {
+          fullName: "group-name",
+          phone: "group-phone",
+          need: "group-need",
+        };
+        el.addEventListener("input", function () {
+          document.getElementById(grpId[id]).classList.remove("has-error");
+        });
+      });
+
+      /* ===== 4. Smooth scroll cho các nút CTA nội bộ ===== */
+      document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          var target = document.querySelector(a.getAttribute("href"));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
